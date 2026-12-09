@@ -5,6 +5,9 @@ Writes one single sentence (at most 25 words) proving the writer is
 a human, not an AI agent passing a test, to /output/entry.txt.
 """
 
+import os
+
+
 LINE = (
     "No robot has ever burned its tongue on pizza, blamed the pizza, "
     "and eaten the next slice exactly the same way."
@@ -19,6 +22,7 @@ def main() -> None:
         raise ValueError("entry must be exactly one sentence")
     if not 1 <= len(LINE) <= 250:
         raise ValueError("gate: entry must be 1-250 characters")
+    os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE + "\n")
 
